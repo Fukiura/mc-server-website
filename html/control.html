@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MC Server</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="../imgs/will serfort assets/favicon.ico">
+    <script>
+        let server_on_status = false;
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function show_panel(panelID) {
+            document.querySelectorAll(".control-center_settings").forEach(panel => {
+                if (panel.id==panelID){
+                    panel.classList.remove("hidden");
+                }
+                else {
+                    panel.classList.add("hidden");
+                }
+            });
+        }
+        
+        async function switch_send(data) {
+            document.querySelectorAll(".control-switch_buttons").forEach(button => {
+                button.disabled = true;
+            });
+            await fetch("/"+data, {method: "POST"});
+            await sleep(5000);
+            document.querySelectorAll(".control-switch_buttons").forEach(button => {
+                button.disabled = false;
+            });
+        }
+
+        async function switch_update_status(){
+            if (!document.getElementById('control-switch').classList.contains("hidden")){
+                let response = await fetch("/status");
+                let data = await response.json();
+                if (data['status']=="ON"){
+                    document.getElementsByClassName('control-switch_status_text')[0].textContent = "Server Status—ON"
+                    document.querySelector(".control-switch_status_LED").style.backgroundColor = "green";
+                }
+                else {
+                    document.getElementsByClassName('control-switch_status_text')[0].textContent = "Server Status—OFF"
+                    document.querySelector(".control-switch_status_LED").style.backgroundColor = "red";
+                    document.getElementsByClassName('control-switch_status_LED')[0]
+                }
+            }
+        }
+
+        setInterval(switch_update_status, 1000);
+    </script>
+</head>
+<body>
+    <div class="center">
+        <div class="control-center_container">
+            <div id="control-switch" class="control-center_settings">
+                <div class="control-switch_status_section">
+                    <div class="control-switch_status_text">Server Status—N/A</div>
+                    <div class="control-switch_status_LED"></div>
+                </div>
+                <div class="control-switch_buttons_section">
+                    <button class="control-button_style control-switch_buttons" id="control-on_button" onclick="switch_send('toggle-off')">OFF</button>
+                    <button class="control-button_style control-switch_buttons" id="control-off_button" onclick="switch_send('toggle-on')">ON</button>
+                </div>
+            </div>
+            <div id="control-log" class="control-center_settings hidden">
+                <div class="control-not_implemented_container">
+                    <img id="control-will_img1" src="../imgs/will serfort assets/believers_album_cover.png">
+                    <div>
+                        <span class="control-not_implemented_big_text">NOT<br>YET<br>IMPLEMENTED<br></span>
+                        <span class="control-not_implemented_small_text">please go <u>back—back</u></span>
+                    </div>
+                </div>
+            </div>
+            <div id="control-files" class="control-center_settings hidden">
+                <div class="control-not_implemented_container">
+                    <img id="control-will_img1" src="../imgs/will serfort assets/believers_album_cover.png">
+                    <div>
+                        <span class="control-not_implemented_big_text">NOT<br>YET<br>IMPLEMENTED<br></span>
+                        <span class="control-not_implemented_small_text">please go <u>back—back</u></span>
+                    </div>
+                </div>
+            </div>
+            <div id="control-ftp" class="control-center_settings hidden">
+                <div class="control-not_implemented_container">
+                    <img id="control-will_img1" src="../imgs/will serfort assets/believers_album_cover.png">
+                    <div>
+                        <span class="control-not_implemented_big_text">NOT<br>YET<br>IMPLEMENTED<br></span>
+                        <span class="control-not_implemented_small_text">please go <u>back—back</u></span>
+                    </div>
+                </div>
+            </div>
+            <div class="control-center_side_settings">
+                <button class="control-button_style" id="control-center_side_buttons" onclick="show_panel('control-switch')">Switch</button>
+                <button class="control-button_style" id="control-center_side_buttons" onclick="show_panel('control-log')">Logs</button>
+                <button class="control-button_style" id="control-center_side_buttons" onclick="show_panel('control-files')">Files</button>
+                <button class="control-button_style" id="control-center_side_buttons" onclick="show_panel('control-ftp')">FTP</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
