@@ -1,0 +1,370 @@
+/*
+    Global Initialization CSS
+*/
+
+@font-face {
+    font-family: 'Work Talk';
+    src: url('../fonts/Worktalk.ttf');
+}
+
+@keyframes colorChange {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+@property --border-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+* {
+    cursor: url("imgs/will\ serfort\ assets/will_sword_outline.png") 41 39, auto;
+}
+
+:root {
+    --login-square-color: #abcdff;
+    --login-darker-square-color: #8ab9ff;
+    --control-side-settings-color: #243aff;
+}
+
+body {
+    background-color: white;
+    margin: 0;
+}
+
+.center {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/*
+    Login CSS
+*/
+
+.login-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            black 0,
+            black 1px,
+            transparent 1px,
+            transparent 100px
+        ),
+        repeating-linear-gradient(
+            135deg,
+            black 0,
+            black 1px,
+            transparent 1px,
+            transparent 100px
+        );
+}
+
+.login-center_box {
+    max-width: 700px;
+    min-width: 500px;
+    width: 50%;
+    height: 400px;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: max(5px, 15%);
+    justify-content: center;
+    padding: 0 5px 0 5px;
+}
+
+.login-left_side {
+    display: flow;
+    flex-direction: column;
+    place-self: center;
+}
+
+.login-right_side {
+    display: flex;
+    flex-direction: column;
+    place-self: center;
+}
+
+.login-info_container {
+    width: 300px;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    row-gap: 2px;
+    color: black;
+    font-size: 20px;
+    font-family:'Segoe UI';
+    border-radius: 5px;
+}
+
+.login-info_input_format {
+    background-color: white;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+
+    &::placeholder {
+        color: var(--login-square-color);
+        opacity: 50%;
+        font-family: "Segoe UI";
+        padding-left: 5px;
+        transition: opacity 0.5s ease;
+    }
+
+    &:focus::placeholder {
+        opacity: 0;
+    }
+}
+
+.login-info_text_anim {
+    pointer-events: none;
+    color: black;
+    align-self: center;
+    padding-left: 2px;
+}
+
+.login-info_user {
+    display: grid;
+    position: relative;
+}
+
+.login-wrong_pass {
+    color: red;
+    font-size: 12px;
+}
+
+.login-info_password {
+    display: grid;
+    position: relative;
+}
+
+login-eye {
+    display: grid;
+    position: absolute;
+    height: 12px;
+    width: 18px;
+    justify-self: end;
+    align-self: center;
+    margin-right: 5px;
+    outline: 1px solid black;
+    border-radius: 100%;
+    border-color: black;
+}
+
+login-pupil {
+    position: absolute;
+    justify-self: center;
+    align-self: center;
+    height: 8px;
+    width: 8px;
+    background-color: black;
+    border-radius: 100%;
+}
+
+login-eye_dash {
+    opacity: 100%;
+    position: absolute;
+    align-self: center;
+    justify-self: center;
+    height: 2px;
+    width: 125%;
+    background-color: black;
+    border-radius: 20%;
+    transform: rotate(45deg);
+    transition: opacity 0.5s ease;
+}
+
+#rec1 {
+    border-radius: 50px;
+    background: linear-gradient(
+        45deg,
+        rgba(255,255,255,0.75),
+        var(--login-square-color)
+    );
+
+    &::before {
+        pointer-events: none;
+        content: "";
+        position: absolute;
+        inset: 0px;
+        border: 2px solid transparent;
+        border-radius: 50px;
+        z-index: 1;
+        background:
+            padding-box linear-gradient(var(--login-square-color) 0 0),
+            border-box conic-gradient(
+                from var(--border-angle),
+                var(--login-darker-square-color),
+                white,
+                var(--login-darker-square-color)
+            );
+        mask: 
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        animation: 5s linear infinite colorChange;
+    }
+    filter: drop-shadow(15px 0 20px var(--login-square-color));
+}
+
+#login-welcome {
+    color: black;
+    font-size: 25px;
+    font-family: 'Work Talk';
+}
+
+#login-submit {
+    color: black;
+    background-color: transparent;
+    height: 2em;
+    font: 15px 'Segoe UI';
+    outline: 1px solid color-mix(in srgb, var(--login-square-color) 90%, black);
+    justify-items: center;
+    transition: 
+        background-color 0.5s ease,
+        color 0.5s ease;
+    
+    &:disabled {
+        color: grey;
+    }
+
+    &:enabled:hover {
+        cursor: pointer;
+        background-color: color-mix(in srgb, var(--login-square-color) 90%, black);
+    }
+}
+
+/*
+    Control Center CSS
+*/
+
+.control-center_container {
+    display: flex;
+    place-items: center;
+    flex-direction: row-reverse;
+}
+
+.control-center_side_settings {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 200px;
+    row-gap: 20px;
+    padding: 10px 50px;
+    margin-right: -200px;
+    background-color: var(--control-side-settings-color);
+    width: 400px;
+    height: 700px;
+    border-radius: 50px 0 0 50px;
+    transition:
+        margin-right 0.5s ease;
+}
+
+.control-center_side_settings:hover {
+    margin-right: -1px;
+}
+
+.control-button_style {
+    background-color: transparent;
+    justify-self: center;
+    font-size: 80px;
+    font-family: "Segoe UI Emoji";
+    border-radius: 40px;
+    z-index: 0;
+    transition:
+        background-color 0.5s ease,
+        transform 0.5s ease;
+}
+
+.control-button_style:not(:disabled):hover {
+    transform: scale(1.1);
+    background-color: white;
+}
+
+.control-button_style:disabled {
+    background-color: rgb(209, 209, 209);
+}
+
+#control-center_side_buttons {
+    border: 1px solid var(--login-square-color);
+    color: var(--login-square-color);
+}
+
+.control-center_settings {
+    background-color: var(--login-square-color);
+    width: 900px;
+    height: 800px;
+    border-radius: 50px;
+    box-sizing: border-box;
+    place-items: center;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.control-switch_status_section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.control-switch_status_text {
+    font-size: 70px;
+}
+
+.control-switch_status_LED {
+    background-color: black;
+    width: 100px;
+    height: 100px;
+}
+
+.control-switch_buttons_section {
+    display: flex;
+    align-self: center;
+    column-gap: 25px;
+    margin-top: 175px;
+}
+
+.control-switch_buttons {
+    border: 1px solid var(--control-side-settings-color);
+    font-size: 200px;
+    color: var(--control-side-settings-color);
+}
+
+#control-switch {
+    padding-top: 50px;
+}
+
+.control-not_implemented_container {
+    display: flex;
+    padding: 0 300px 0 0;
+    align-items: center;
+    object-fit: contain;
+}
+
+.control-not_implemented_big_text {
+    font-size: 50px;
+    color: var(--control-side-settings-color);
+    font-family: 'Work Talk';
+}
+
+.control-not_implemented_small_text {
+    font-size: 40px;
+    color: #0384fc;
+    font-family: 'Times New Roman';
+}
+
+#control-castorice_img1 {
+    width: 800px;
+}
+
+#control-will_img1 {
+    width: 800px;
+    object-position: 200px 0px;
+}

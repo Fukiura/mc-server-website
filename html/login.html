@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Log-in Screen MC Server</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="imgs/will serfort assets/favicon.ico">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="login-background"></div>
+    <div class="center">
+        <div id="rec1" class="login-center_box">
+            <div class="login-left_side">
+                <h1 id="login-welcome">Welcome, User!</h1>
+            </div>
+            <div class="login-right_side">
+                <div class="login-info_container">
+                    <div class="login-info_user">
+                        <input id="user-login" class="login-info_input_format" placeholder="username" name="username">
+                    </div>
+                    <div class="login-info_password">
+                        <input type="password" id="pass-login" class="login-info_input_format" placeholder="password" name="password">
+                        <login-eye onclick="showPass()">
+                            <login-eye_dash></login-eye_dash>
+                            <login-pupil></login-pupil>
+                        </login-eye>
+                    </div>
+                    <button id="login-submit" class="login-info_input_format" value="Login" disabled>Login</button>
+                    <!--
+                    <input id="login-submit" class="login-info_input_format" type="" value="Login" disabled>
+                    -->
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
